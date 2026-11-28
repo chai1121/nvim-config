@@ -22,9 +22,6 @@ map("v", ">", ">gv", { desc = "Indent right" })
 map("n", "<leader>w", "<cmd>w<CR>", { desc = "Save file" })
 map("n", "<leader>q", "<cmd>q<CR>", { desc = "Quit" })
 
--- 原生文件浏览器
-map("n", "<leader>e", "<cmd>Explore<CR>", { desc = "Open Netrw file explorer" })
-
 -- 诊断跳转与浮窗
 map("n", "[d", function() vim.diagnostic.jump({ count = -1, float = true }) end, { desc = "Prev diagnostic" })
 map("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, { desc = "Next diagnostic" })

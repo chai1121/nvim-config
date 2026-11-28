@@ -10,7 +10,7 @@ return {
 
       -- 为常见嵌入式语言开启 Treesitter 语法高亮
       vim.api.nvim_create_autocmd("FileType", {
-        pattern = { "c", "cpp", "lua", "vim", "make", "cmake", "ld" },
+        pattern = { "c", "cpp", "lua", "vim", "make", "cmake", "ld", "python" },
         callback = function(ev)
           pcall(vim.treesitter.start, ev.buf)
         end,

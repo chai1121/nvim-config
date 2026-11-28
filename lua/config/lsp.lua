@@ -5,6 +5,14 @@ vim.diagnostic.config({
   float = { border = "rounded" },
 })
 
+-- 为所有 LSP 注入 blink.cmp 的补全能力
+local ok_blink, blink = pcall(require, "blink.cmp")
+if ok_blink then
+  vim.lsp.config("*", {
+    capabilities = blink.get_lsp_capabilities(),
+  })
+end
+
 -- 配置 clangd（针对嵌入式 C 优化）
 vim.lsp.config("clangd", {
   cmd = {
@@ -20,17 +28,12 @@ vim.lsp.config("clangd", {
 
 vim.lsp.enable("clangd")
 
--- LSP 附加到 buffer 时绑定快捷键与原生自动补全
+-- LSP 附加到 buffer 时绑定快捷键
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("user_lsp_attach", { clear = true }),
   callback = function(ev)
     local client = vim.lsp.get_client_by_id(ev.data.client_id)
     local opts = { buffer = ev.buf }
-
-    -- 启用 Neovim 原生 LSP 自动补全
-    if client and client:supports_method("textDocument/completion") then
-      vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
-    end
 
     -- 常用 LSP 跳转与操作
     vim.keymap.set("n", "gd", vim.lsp.buf.definition, vim.tbl_extend("force", opts, { desc = "Go to definition" }))
